@@ -1,0 +1,261 @@
+/* ==========================================================
+   UNIVIA - Responsive layer (desktop / tablet / mobile)
+   Loaded AFTER each page's own CSS and after Bootstrap.
+   Breakpoints follow Bootstrap 5:
+     desktop  : 992px and up   (design unchanged)
+     tablet   : 768px - 991px
+     mobile   : below 768px (extra tweaks below 576px)
+   ========================================================== */
+
+/* ---------- menu button (hidden on desktop by Bootstrap's d-lg-none) ---------- */
+.univia-page .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 52px;
+    height: 52px;
+    padding: 0 13px;
+    border: 1.5px solid rgba(255, 255, 255, .25);
+    border-radius: 14px;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+.univia-page .nav-toggle:hover, .univia-page .nav-toggle:focus-visible { border-color: var(--gold); outline: none; }
+.univia-page .nav-toggle span { display: block; height: 2.5px; border-radius: 2px; background: #ffffff; transition: transform .25s, opacity .2s; }
+.univia-page .nav-toggle[aria-expanded="true"] { border-color: var(--gold); background: rgba(240, 190, 92, .12); }
+.univia-page .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+.univia-page .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.univia-page .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+
+/* ==========================================================
+   TABLET AND MOBILE  (below 992px)
+   ========================================================== */
+@media (max-width: 991.98px) {
+    .univia-page { min-width: 0; }
+    .univia-page { scroll-padding-top: 96px; }
+    .univia-page .container { width: calc(100% - 64px); }
+
+    /* header + dropdown menu */
+    .univia-page .nav-bar { height: 88px; }
+    .univia-page .brand img { height: 58px; }
+    .univia-page .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 32px 28px;
+        background: var(--navy-deep);
+        border-top: 1px solid rgba(255, 255, 255, .08);
+        box-shadow: 0 28px 40px rgba(0, 0, 0, .4);
+    }
+    .univia-page .main-nav .nav-link { padding: 16px 0; font-size: 17px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+    .univia-page .main-nav .nav-link::after { right: auto; width: 38px; }
+    .univia-page .main-nav .nav-cta { margin-top: 20px; padding: 15px 32px; text-align: center; justify-content: center; }
+
+    /* basic spacing and type */
+    .univia-page .section { padding: 64px 0; }
+    .univia-page .section-head { margin-bottom: 40px; }
+    .univia-page .section-head h2, .univia-page .two-col h2, .univia-page .how h2, .univia-page .faq-teaser h2, .univia-page .cta-box h2, .univia-page .module-text h2 { font-size: 36px; }
+    .univia-page .page-hero h1 { font-size: 46px; }
+    .univia-page .page-hero-inner { padding: 72px 0 80px; }
+    .univia-page .page-hero.slim .page-hero-inner { padding: 56px 0 64px; }
+    .univia-page .page-hero p { font-size: 18px; }
+
+    /* photos behind hero text */
+    .univia-page .hero-photo, .univia-page .page-hero .hero-photo, .univia-page .hero .hero-photo {
+        width: 100%;
+        opacity: .38;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    /* home hero */
+    .univia-page .hero-inner { min-height: 0; padding: 64px 0 150px; }
+    .univia-page .hero h1 { font-size: 56px; }
+    .univia-page .hero .lead { font-size: 18px; }
+    .univia-page .quick-strip { margin-top: -70px; }
+    .univia-page .quick-strip .container { grid-template-columns: repeat(2, 1fr); }
+    .univia-page .quick-item { padding: 26px 24px; border-left: 0; border-top: 1px solid var(--line); }
+    .univia-page .quick-item:nth-child(-n+2) { border-top: 0; }
+    .univia-page .quick-item:nth-child(even) { border-left: 1px solid var(--line); }
+    .univia-page .quick-item:nth-child(1) { border-radius: 24px 0 0 0; }
+    .univia-page .quick-item:nth-child(2) { border-radius: 0 24px 0 0; }
+    .univia-page .quick-item:nth-child(3) { border-radius: 0 0 0 24px; }
+    .univia-page .quick-item:nth-child(4) { border-radius: 0 0 24px 0; }
+
+    /* card grids: 3-4 columns become 2 */
+    .univia-page .modules-grid, .univia-page .roles-grid, .univia-page .campus-gallery, .univia-page .action-cards, .univia-page .value-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .univia-page .roles-grid > :last-child:nth-child(odd),
+    .univia-page .campus-gallery > :last-child:nth-child(odd),
+    .univia-page .action-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    /* two-column sections stack */
+    .univia-page .how-grid, .univia-page .faq-teaser, .univia-page .two-col, .univia-page .contact-grid, .univia-page .module-grid { grid-template-columns: 1fr; gap: 40px; }
+    .univia-page .module-row { padding: 52px 0; }
+    .univia-page .module-row:nth-of-type(even) .module-photo { order: 0; }
+    .univia-page .how-photo { height: 380px; }
+    .univia-page .photo-frame { height: 400px; }
+    .univia-page .module-photo { height: 340px; }
+
+    /* legal pages */
+    .univia-page .legal { grid-template-columns: 1fr; gap: 28px; }
+    .univia-page .toc { position: static; }
+    .univia-page .legal-body { padding: 36px 32px; }
+
+    /* login / sign up / forgot password */
+    .univia-page .auth { grid-template-columns: 1fr; min-height: 0; }
+    .univia-page .auth-side { min-height: 340px; padding: 52px 40px; }
+    .univia-page .auth-side h2 { font-size: 38px; }
+    .univia-page .auth-main { padding: 48px 24px; }
+
+    /* call to action */
+    .univia-page .cta { padding: 64px 0; }
+    .univia-page .cta-box { flex-direction: column; align-items: flex-start; gap: 30px; padding: 48px 40px; }
+    .univia-page .cta-actions { flex-wrap: wrap; }
+
+    /* footer */
+    .univia-page .footer-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 32px; padding: 60px 0 44px; }
+    .univia-page .footer-brand { grid-column: 1 / -1; }
+    .univia-page .footer-brand img { height: 72px; }
+    .univia-page .footer-bottom .container { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+
+    /* dashboards: sidebar becomes a scrolling bar under the header */
+    .univia-page .dash { grid-template-columns: 1fr; min-height: 0; }
+    .univia-page .sidebar {
+        top: 88px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: auto;
+        padding: 12px 24px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+    .univia-page .sidebar .who { display: none; }
+    .univia-page .sidebar a { flex: none; margin: 0; padding: 10px 16px; white-space: nowrap; }
+    .univia-page .side-bottom { display: flex; flex: none; gap: 8px; margin: 0 0 0 8px; padding: 0 0 0 14px; border-top: 0; border-left: 1px solid rgba(255, 255, 255, .15); }
+    .univia-page .dash-main { padding: 32px 28px 64px; }
+    .univia-page .welcome { padding: 34px 32px; }
+    .univia-page .welcome h1 { font-size: 30px; }
+    .univia-page .stats { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .univia-page .grid-2 { grid-template-columns: 1fr; gap: 0; }
+    .univia-page .panel { padding: 28px 24px; overflow-x: auto; }
+    .univia-page .panel table { min-width: 520px; }
+    .univia-page .field-row.three { grid-template-columns: repeat(2, 1fr); }
+
+    .univia-page .thanks h1 { font-size: 38px; }
+}
+
+/* ==========================================================
+   MOBILE  (below 768px)
+   ========================================================== */
+@media (max-width: 767.98px) {
+    .univia-page .container { width: calc(100% - 40px); }
+    .univia-page .nav-bar { height: 76px; }
+    .univia-page .brand img { height: 48px; }
+    .univia-page .nav-toggle { width: 48px; height: 48px; padding: 0 12px; }
+    .univia-page .main-nav { padding: 6px 20px 24px; }
+    .univia-page { scroll-padding-top: 84px; }
+
+    .univia-page .section { padding: 52px 0; }
+    .univia-page .section-head h2, .univia-page .two-col h2, .univia-page .how h2, .univia-page .faq-teaser h2, .univia-page .cta-box h2, .univia-page .module-text h2 { font-size: 30px; }
+    .univia-page .page-hero h1 { font-size: 38px; }
+    .univia-page .page-hero p, .univia-page .section-head p, .univia-page .two-col p { font-size: 16.5px; }
+    .univia-page .page-hero-inner { padding: 56px 0 64px; }
+
+    .univia-page .hero-inner { padding: 52px 0 130px; }
+    .univia-page .hero h1 { font-size: 42px; }
+    .univia-page .hero-actions { flex-wrap: wrap; margin-top: 30px; }
+    .univia-page .hero-actions .btn { flex: 1 1 100%; }
+    .univia-page .quick-strip { margin-top: -56px; }
+    .univia-page .quick-strip .container { grid-template-columns: 1fr; }
+    .univia-page .quick-item { padding: 20px 22px; }
+    .univia-page .quick-item:nth-child(n) { border-left: 0; border-top: 1px solid var(--line); border-radius: 0; }
+    .univia-page .quick-item:nth-child(1) { border-top: 0; border-radius: 24px 24px 0 0; }
+    .univia-page .quick-item:nth-child(4) { border-radius: 0 0 24px 24px; }
+
+    .univia-page .modules-grid, .univia-page .roles-grid, .univia-page .campus-gallery, .univia-page .action-cards, .univia-page .value-grid, .univia-page .mv-grid { grid-template-columns: 1fr; gap: 18px; }
+    .univia-page .roles-grid > :last-child:nth-child(odd),
+    .univia-page .campus-gallery > :last-child:nth-child(odd),
+    .univia-page .action-cards > :last-child:nth-child(odd) { grid-column: auto; }
+    .univia-page .module-card, .univia-page .role-card { padding: 28px 26px; }
+    .univia-page .mv-card { padding: 32px 28px 32px 36px; }
+    .univia-page .how-photo { height: 280px; }
+    .univia-page .photo-frame { height: 300px; }
+    .univia-page .module-photo { height: 260px; }
+    .univia-page .how-grid, .univia-page .faq-teaser, .univia-page .two-col, .univia-page .contact-grid, .univia-page .module-grid { gap: 32px; }
+    .univia-page .step { gap: 18px; }
+
+    .univia-page .faq-list summary { padding: 20px 58px 20px 20px; font-size: 16px; }
+    .univia-page .faq-list .answer { padding: 0 20px 22px; }
+    .univia-page .form-card { padding: 30px 22px; }
+    .univia-page .form-card h2 { font-size: 28px; }
+    .univia-page .legal-body { padding: 28px 22px; }
+    .univia-page .toc { padding: 22px; }
+
+    .univia-page .field-row, .univia-page .field-row.three { grid-template-columns: 1fr; gap: 0; }
+
+    .univia-page .auth-side { min-height: 0; padding: 40px 24px; }
+    .univia-page .auth-side h2 { font-size: 32px; }
+    .univia-page .auth-main { padding: 32px 16px 48px; }
+    .univia-page .auth-card { padding: 32px 22px; }
+    .univia-page .auth-card h1 { font-size: 28px; }
+
+    .univia-page .cta { padding: 52px 0; }
+    .univia-page .cta-box { padding: 38px 24px; border-radius: 24px; }
+    .univia-page .cta-actions { width: 100%; }
+    .univia-page .cta-actions .btn { flex: 1 1 100%; }
+
+    .univia-page .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 24px; padding: 48px 0 36px; }
+    .univia-page .footer-brand img { height: 64px; }
+
+    .univia-page .dash-main { padding: 24px 16px 56px; }
+    .univia-page .sidebar { top: 76px; padding: 10px 16px; }
+    .univia-page .welcome { flex-direction: column; align-items: flex-start; padding: 28px 24px; border-radius: 22px; }
+    .univia-page .welcome h1 { font-size: 26px; }
+    .univia-page .stats { gap: 14px; }
+    .univia-page .stat { padding: 20px 18px; }
+    .univia-page .stat strong { font-size: 28px; }
+    .univia-page .panel { padding: 22px 18px; border-radius: 20px; }
+    .univia-page .panel-head { flex-wrap: wrap; }
+    .univia-page .panel-head h2 { font-size: 21px; }
+    .univia-page .bar { width: 110px; }
+    .univia-page .panel table { min-width: 440px; }
+    .univia-page th, .univia-page td { padding: 12px 10px; }
+    .univia-page .list li { padding: 16px; gap: 14px; }
+
+    .univia-page .toolbar, .univia-page .toolbar-actions { width: 100%; }
+    .univia-page .search-input { width: 100%; }
+
+    /* floating enquiry button + popup form */
+    .univia-page .enquiry-btn { right: 14px; bottom: 14px; padding: 14px 20px; font-size: 14px; }
+    .univia-page .modal-card { width: calc(100% - 28px); padding: 30px 20px; max-height: calc(100vh - 28px); }
+    .univia-page .modal-card h2 { font-size: 26px; }
+
+    .univia-page .thanks { padding: 64px 0; min-height: 0; }
+    .univia-page .thanks h1 { font-size: 32px; }
+}
+
+/* ==========================================================
+   SMALL PHONES  (below 576px)
+   ========================================================== */
+@media (max-width: 575.98px) {
+    .univia-page .hero h1 { font-size: 38px; }
+    .univia-page .page-hero h1 { font-size: 34px; }
+    .univia-page .jump .container { gap: 8px; }
+    .univia-page .jump a { padding: 9px 16px; font-size: 14px; }
+    .univia-page .footer-brand p { font-size: 14.5px; }
+    .univia-page .stat span { font-size: 13px; }
+}
+
+/* ---------- menu collapse (replaces Bootstrap's collapse JavaScript) ----------
+   The page styles above set .main-nav to flex, so the closed state is repeated here.
+   On desktop Bootstrap's .d-lg-flex (!important) keeps the menu visible. */
+.univia-page .main-nav.collapse:not(.show) { display: none; }

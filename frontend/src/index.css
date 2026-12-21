@@ -1,0 +1,11 @@
+/* Global basics. Each page's own look is in src/styles/<page>.css, scoped to that page. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 130px;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
